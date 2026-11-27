@@ -49,7 +49,7 @@ _resolve_local_src() {
 _resolve_local_src
 source=(
   '0001-arch-standalone-common-mk.patch'
-  'cros-common-mk::git+https://github.com/neo-lacros/cros-common-mk.git#tag=v${pkgver}'
+  "cros-common-mk::git+https://github.com/neo-lacros/cros-common-mk.git#tag=v${pkgver}"
 )
 sha256sums=(
   'f5021b952e702897812ff633d6f6f9efb9f2fed4442377197892cfacf93ae093'

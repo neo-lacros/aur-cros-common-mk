@@ -18,7 +18,7 @@ pkgbase = cros-common-mk
 	depends = python
 	options = !strip
 	source = 0001-arch-standalone-common-mk.patch
-	source = cros-common-mk::git+https://github.com/neo-lacros/cros-common-mk.git#tag=v${pkgver}
+	source = cros-common-mk::git+https://github.com/neo-lacros/cros-common-mk.git#tag=v0.0.1
 	source = platform2::git+https://chromium.googlesource.com/chromiumos/platform2.git#branch=main
 	source = chromite::git+https://chromium.googlesource.com/chromiumos/chromite.git#branch=main
 	sha256sums = f5021b952e702897812ff633d6f6f9efb9f2fed4442377197892cfacf93ae093
