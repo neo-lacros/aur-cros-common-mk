@@ -1,0 +1,18 @@
+Keep the generated mojom bindings as a public dependency.
+
+When the bindings target is a plain `deps` entry, every dependent that also
+references the same mojom regenerates the bindings into the same output paths,
+which produces duplicate definitions in the generated .cc files (seen with
+libchrome's ipc.mojom.cc).
+
+--- a/common-mk/mojom_bindings_generator.gni
++++ b/common-mk/mojom_bindings_generator.gni
+@@ -370,7 +370,7 @@
+     if (defined(invoker.install_package)) {
+       install_path = "lib"
+     }
+-    deps = [ ":${target_gen_name}" ]
++    public_deps = [ ":${target_gen_name}" ]
+     if (defined(invoker.deps)) {
+       deps += invoker.deps
+     }

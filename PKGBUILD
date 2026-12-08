@@ -2,7 +2,7 @@
 
 pkgname=cros-common-mk
 pkgver=0.0.1
-pkgrel=1
+pkgrel=3
 pkgdesc='ChromiumOS common-mk GN/Ninja build framework and Arch Linux standalone packaging helpers'
 arch=('any')
 url='https://github.com/neo-lacros/cros-common-mk'
@@ -49,10 +49,14 @@ _resolve_local_src() {
 _resolve_local_src
 source=(
   '0001-arch-standalone-common-mk.patch'
+  '0002-mojom-bindings-public-deps.patch'
+  '0003-drop-legacy-plugins-grpc.patch'
   "cros-common-mk::git+https://github.com/neo-lacros/cros-common-mk.git#tag=v${pkgver}"
 )
 sha256sums=(
   'f5021b952e702897812ff633d6f6f9efb9f2fed4442377197892cfacf93ae093'
+  '85b4cc17901c7683c14a9177932e943456d158cb53956df84ad0e1bcaa765bad'
+  'SKIP'
   'SKIP'
 )
 if [[ -z "${_local_platform2_dir}" ]]; then
@@ -112,6 +116,8 @@ prepare() {
 
   cd "${srcdir}/work"
   patch -Np1 -i "${srcdir}/0001-arch-standalone-common-mk.patch"
+  patch -Np1 -i "${srcdir}/0002-mojom-bindings-public-deps.patch"
+  patch -Np1 -i "${srcdir}/0003-drop-legacy-plugins-grpc.patch"
   ln -sfn common-mk/platform2.py "${srcdir}/work/platform2.py"
 }
 
